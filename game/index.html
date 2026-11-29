@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyfall Isles</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d2029'/%3E%3Cpath d='M16 4l8 7v10l-8 7-8-7V11z' fill='%236fe3ef'/%3E%3Cpath d='M16 4l8 7-8 5-8-5z' fill='%23aef7ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="scene" aria-label="Skyfall Isles: a floating voxel island you mine, build on and try to hold together"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="panel stats">
+        <div class="stat">
+          <span class="stat-label">Sky Crystals</span>
+          <span class="stat-value"><span id="stat-crystals">0</span><span class="dim"> / 8</span></span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Score</span>
+          <span class="stat-value" id="stat-score">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Time</span>
+          <span class="stat-value" id="stat-time">0:00</span>
+        </div>
+      </div>
+
+      <div class="panel integrity">
+        <div class="integrity-head">
+          <span>Isle Integrity</span>
+          <span id="integrity-value" class="integrity-number">100%</span>
+        </div>
+        <div class="integrity-track">
+          <div id="integrity-fill" class="integrity-fill"></div>
+          <div class="integrity-ticks" aria-hidden="true"></div>
+        </div>
+        <div id="integrity-hint" class="integrity-hint">The rim is falling away — build outward</div>
+      </div>
+    </div>
+
+    <div id="crosshair" class="crosshair" aria-hidden="true">
+      <span class="cross cross-h"></span>
+      <span class="cross cross-v"></span>
+      <span id="mine-ring" class="mine-ring"></span>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <div class="hud-bottom">
+      <div id="hotbar" class="hotbar" role="listbox" aria-label="Block hotbar"></div>
+      <div class="keyhints">
+        <span><b>LMB</b> mine</span>
+        <span><b>RMB</b> place</span>
+        <span><b>1–6 / wheel</b> select</span>
+        <span><b>Shift</b> sprint</span>
+        <span><b>Esc</b> pause</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="title" class="overlay">
+    <div class="title-wrap">
+      <div class="title-card">
+        <p class="eyebrow">A floating voxel sandbox</p>
+        <h1>Skyfall<span>Isles</span></h1>
+        <p class="premise">
+          A lone island drifts above an endless blue, and its rim is breaking away block by block.
+          Dig out the eight Sky Crystals buried in its heart before the last of the ground falls into the sky.
+        </p>
+
+        <div class="controls">
+          <div class="controls-col">
+            <h2>Move</h2>
+            <p><b>W A S D</b> walk</p>
+            <p><b>Mouse</b> look</p>
+            <p><b>Space</b> jump</p>
+            <p><b>Shift</b> sprint</p>
+          </div>
+          <div class="controls-col">
+            <h2>Build</h2>
+            <p><b>Hold LMB</b> mine</p>
+            <p><b>RMB</b> place block</p>
+            <p><b>1–6 / wheel</b> pick block</p>
+            <p><b>Esc / P</b> pause</p>
+          </div>
+        </div>
+
+        <div class="title-foot">
+          <button id="start-button" class="big-button">START</button>
+          <p class="fineprint">The edge crumbles. The middle holds. Build outward to buy time.</p>
+        </div>
+      </div>
+      <div class="title-side">
+        <div class="side-block">
+          <span class="side-label">The isle</span>
+          <p>Meadow Turf, Loam, Crag Rock, Timber Logs, Canopy Leaf — mine them, stack them, use them to push the rim back.</p>
+        </div>
+        <div class="side-block">
+          <span class="side-label">The hunt</span>
+          <p>Sky Crystals glimmer under the turf. Watch for sparks above the ground, then dig straight down.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pause" class="overlay hidden">
+    <div class="small-card">
+      <p class="eyebrow">Holding still</p>
+      <h2 class="card-title">Paused</h2>
+      <p class="premise small">The isle waits. Nothing falls while you are here.</p>
+      <div class="button-row">
+        <button id="resume-button" class="big-button">RESUME</button>
+        <button id="pause-restart" class="ghost-button">RESTART</button>
+      </div>
+      <p class="fineprint">Esc or P returns to the isle.</p>
+    </div>
+  </div>
+
+  <div id="end" class="overlay hidden">
+    <div class="small-card end-card">
+      <p class="eyebrow" id="end-eyebrow">The isle is lost</p>
+      <h2 class="card-title" id="end-title">The isle is lost</h2>
+      <p class="premise small" id="end-reason">The last of the rim slipped into the sky.</p>
+      <div class="end-stats" id="end-stats"></div>
+      <button id="end-button" class="big-button">RESTART</button>
+      <p class="fineprint" id="end-fineprint">Every run starts from the same isle.</p>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
