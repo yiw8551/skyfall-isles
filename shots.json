@@ -1,0 +1,32 @@
+{
+  "game": "Skyfall Isles",
+  "seed": 1595384515,
+  "viewport": "1440x900",
+  "render": "Chrome headless, WebGL canvas and HUD composited in one shot, saved as JPEG; no retouching",
+  "shots": [
+    {
+      "file": "screenshots/1-start.jpg",
+      "scene": "?shot=start&seed=1595384515",
+      "label": "Title",
+      "notes": "The cover. Title card over the orbiting isle, with two background islets and crystal glimmers in the turf."
+    },
+    {
+      "file": "screenshots/2-play.jpg",
+      "scene": "?shot=play&seed=1595384515",
+      "label": "At the crumbling rim",
+      "notes": "Mid-run on the eastern rim: a crag walkway pushed out past the original edge, a recovered Sky Crystal on its tip, and the rim giving way beside it. HUD at 5/8 crystals, 79% integrity."
+    },
+    {
+      "file": "screenshots/3-build.jpg",
+      "scene": "?shot=build&seed=1595384515",
+      "label": "Building outward",
+      "notes": "A stone deck built out over open sky on a timber jetty, with two grown Sky Crystals and a canopy post. Late-run HUD at 6/8 crystals, 85% integrity."
+    },
+    {
+      "file": "screenshots/4-end.jpg",
+      "scene": "?shot=end&seed=1595384515",
+      "label": "Win",
+      "notes": "The end card for a won run: 2:23, 2380 points, 8/8 crystals, 61% integrity left."
+    }
+  ]
+}
